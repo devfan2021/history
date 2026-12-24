@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f2e7">
+<title>历史・开卷速查 | 上海初中历史期末真题闯关</title>
+<meta name="description" content="上海初中历史（中国历史）开卷考试复习站：各区期末真题、答案解析、课本速查、答题模板与限时闯关。">
+<link rel="stylesheet" href="assets/app.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23a8342a'/><text x='50' y='72' font-size='58' text-anchor='middle' fill='%23fdf6ea' font-family='serif'>史</text></svg>">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand" id="brand">
+      <div class="brand-seal">史</div>
+      <div class="brand-txt">
+        <b>历史・开卷速查</b>
+        <span>SHANGHAI HISTORY · OPEN BOOK</span>
+      </div>
+    </div>
+    <div class="vol-switch" id="vol-switch"></div>
+    <div class="timer-pill" id="timer" title="点击开始／暂停 · 点 ↺ 重置">
+      <span>⏱</span><span class="tt">40:00</span><span class="ti">点击开始</span>
+      <span data-reset style="color:var(--muted);padding-left:2px">↺</span>
+    </div>
+  </div>
+  <nav class="tabs"><div class="tabs-inner" id="tabs"></div></nav>
+</header>
+
+<main class="wrap" id="view"></main>
+
+<div class="toast" id="toast"></div>
+
+<!-- 数据层：新增册次时，在这里按顺序追加对应 data 文件即可 -->
+<script src="data/registry.js"></script>
+<script src="data/skills.js"></script>
+<script src="data/7a.js"></script>
+<script src="data/7a-papers.js"></script>
+<script src="data/7a-drill.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

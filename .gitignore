@@ -1,0 +1,11 @@
+# 本地教辅 PDF（体量大、含版权内容，不纳入仓库）
+resources/
+*.pdf
+
+# 系统 / 编辑器
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+node_modules/
+*.log
