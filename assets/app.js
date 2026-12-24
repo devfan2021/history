@@ -234,7 +234,8 @@
       '</div>' +
       '<div class="progress-wrap"><div class="progress"><i id="pbar" style="width:' +
       (s.total ? (s.done / s.total * 100) : 0) + '%"></i></div><small id="ptxt">已答 ' + s.done + '/' + s.total + '</small>' +
-      (s.done ? '<button class="btn sm ghost" data-act="reset-paper">清空本卷</button>' : '') +
+      (s.done ? '' : '<button class="btn sm ghost" id="pclear" data-act="reset-paper" style="display:none">清空本卷</button>') +
+      (s.done ? '<button class="btn sm ghost" id="pclear" data-act="reset-paper">清空本卷</button>' : '') +
       '</div>' +
       '</div>';
 
@@ -708,6 +709,8 @@
     var bar = document.getElementById('pbar'), txt = document.getElementById('ptxt');
     if (bar) bar.style.width = (s.total ? s.done / s.total * 100 : 0) + '%';
     if (txt) txt.textContent = '已答 ' + s.done + '/' + s.total;
+    var cb = document.getElementById('pclear');
+    if (cb) cb.style.display = s.done ? '' : 'none';
   }
 
   var toastTimer = null;
