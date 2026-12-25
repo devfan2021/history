@@ -242,6 +242,7 @@
     p.groups.forEach(function (g, gi) {
       html += '<div class="group"><div class="group-head"><h3>' + esc(g.title) + '</h3></div>';
       if (g.intro) html += '<div class="group-intro">' + esc(g.intro) + '</div>';
+      html += figsHtml(g.figs, g.figCols);
       g.qs.forEach(function (q, qi) {
         html += qCard(q, p.id + '.' + gi + '.' + qi, qi + 1);
       });
@@ -256,7 +257,7 @@
     var r = rec(qid) || {};
     var done = !!r.done;
     var typeName = { mcq: '单项选择', judge: '判断正误', order: '时序排列', open: '材料·简答' }[q.type] || '';
-    var body = '';
+    var body = figsHtml(q.figs, q.figCols);
 
     if (q.type === 'mcq') {
       body += '<div class="opts">' + q.opts.map(function (o, i) {
@@ -346,6 +347,18 @@
   function answerBox(title, main, extra) {
     return '<div class="ans-box"><div class="ans-h">' + title + '</div>' +
       '<div class="ans-main">' + main + '</div>' + (extra || '') + '</div>';
+  }
+
+  /* 材料图片组：figs=[{src, cap, wide?}]，cols 为列数（移动端自动变 2 列） */
+  function figsHtml(figs, cols) {
+    if (!figs || !figs.length) return '';
+    var c = cols || 3;
+    return '<div class="figs cols-' + c + '" style="--cols:' + c + '">' + figs.map(function (f) {
+      return '<figure class="fig' + (f.wide ? ' wide' : '') + '">' +
+        '<img src="' + esc(f.src) + '" alt="' + esc(f.cap || '') + '" loading="lazy" data-act="zoom" data-cap="' + esc(f.cap || '') + '">' +
+        (f.cap ? '<figcaption>' + esc(f.cap) + '</figcaption>' : '') +
+        '</figure>';
+    }).join('') + '</div>';
   }
 
   function emptyBox(t) { return '<div class="card"><div class="empty">' + t + '</div></div>'; }
@@ -592,6 +605,16 @@
     if (!t) return;
     var act = t.getAttribute('data-act');
 
+    if (act === 'zoom') {
+      var cap = t.getAttribute('data-cap') || '';
+      var mask = document.createElement('div');
+      mask.className = 'zoom-mask';
+      mask.innerHTML = '<img src="' + esc(t.getAttribute('src')) + '" alt="' + esc(cap) + '">' +
+        '<span>' + esc(cap) + ' · 点击关闭</span>';
+      mask.addEventListener('click', function () { mask.remove(); });
+      document.body.appendChild(mask);
+      return;
+    }
     if (act === 'tab') {
       var tb = t.getAttribute('data-tab');
       if (tb === state.tab && tb !== 'papers') return;

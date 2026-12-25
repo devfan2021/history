@@ -245,6 +245,36 @@ a { color: var(--jade); text-decoration: none; }
 .chip[data-ok="0"] { border-color: #e0a99e; background: var(--red-soft); }
 
 .q-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 12px; }
+
+/* ===================== 材料图片 ===================== */
+.figs {
+  display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
+  gap: 10px; margin: 12px 0 4px;
+}
+.fig {
+  margin: 0; padding: 8px 8px 7px; border: 1px solid var(--line); border-radius: 12px;
+  background: #fffdf7; text-align: center; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 6px;
+}
+.fig img {
+  max-width: 100%; max-height: 172px; width: auto; height: auto; object-fit: contain;
+  border-radius: 7px; cursor: zoom-in; display: block;
+}
+.figs.cols-2 .fig img { max-height: 250px; }
+.figs.cols-2 .fig { padding: 10px 10px 8px; }
+.fig figcaption { font-size: 12px; color: var(--ink-2); font-family: var(--serif); line-height: 1.4; }
+.fig.wide { grid-column: span 2; }
+
+.zoom-mask {
+  position: fixed; inset: 0; z-index: 200; background: rgba(30, 24, 16, .82);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 12px; padding: 24px; cursor: zoom-out; animation: fade .18s ease;
+}
+.zoom-mask img {
+  max-width: min(92vw, 1000px); max-height: 82vh; border-radius: 10px;
+  background: #fff; box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .6);
+}
+.zoom-mask span { color: #f3ead8; font-size: 13px; font-family: var(--serif); letter-spacing: .04em; }
 .btn {
   font: inherit; font-size: 13.5px; cursor: pointer; padding: 8px 16px; border-radius: 10px;
   border: 1px solid var(--line); background: #fff; color: var(--ink-2); transition: .15s;
@@ -379,4 +409,7 @@ table.tb tr:nth-child(even) td { background: #fffdf7; }
   .pad { padding: 16px; }
   .paper-item { flex-direction: column; gap: 10px; }
   .paper-open { width: 100%; text-align: center; }
+  .figs { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px; }
+  .fig img { max-height: 132px; }
+  .figs.cols-2 .fig img { max-height: 168px; }
 }

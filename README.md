@@ -50,7 +50,10 @@ resources/            本地教辅 PDF（不入库，见 .gitignore）
 ```js
 { id:'pd2025', title, district, year, source, note,
   meta:{ full:30, minutes:40, form:'开卷' },
-  groups:[{ title:'一、科技文化成就（9分）', intro:'材料导语', qs:[ ... ] }] }
+  groups:[{ title:'一、科技文化成就（9分）', intro:'材料导语',
+            figCols:3,                        // 可选：材料图列数
+            figs:[{ src:'assets/img/xx/a.jpg', cap:'材料一 何尊' }],   // 可选：材料图
+            qs:[ ... ] }] }
 ```
 
 | 题型 | 字段 |
@@ -59,6 +62,14 @@ resources/            本地教辅 PDF（不入库，见 .gitignore）
 | `judge` 判断 | `{type, q, items:[{s, a:true/false, ex}]}` |
 | `order` 时序 | `{type, q, items:[{k:'A', label}], a:['B','D',...], ex}` |
 | `open` 材料简答 | `{type, q, ans, points[], ex?, score}` |
+
+图片字段（组级 `g.figs` 或题级 `q.figs` 均可，`figCols` 控制列数，默认 3）：
+
+```js
+figs: [{ src:'assets/img/mh/q1-1-hezun.jpg', cap:'材料一 何尊', wide:false }]
+```
+
+`src` 为相对站点根目录的路径（当前有图的是闵行卷 `assets/img/mh/`，从原卷 PDF 提取）。图片点击可放大查看。
 
 新增题型：在 `assets/app.js` 的 `qCard()` 加一个分支即可，其余部分（进度、自评、重做）自动生效。
 

@@ -379,7 +379,16 @@ window.HIST_DATA['7a'].papers = [
     groups: [
       {
         title: '一、以文物为引，回望中华文明',
-        intro: '材料一 何尊｜材料二 洛阳白马寺｜材料三 魏晋墓砖画《采桑图》｜材料四 良渚玉琮｜材料五 跪射武士俑｜材料六 春秋晚期牺尊',
+        intro: '某历史兴趣小组以文物为引，回望中华文明发展历程。观察下列六件文物（材料一至材料六），回答问题。',
+        figCols: 3,
+        figs: [
+          { src: 'assets/img/mh/q1-1-hezun.jpg', cap: '材料一 何尊' },
+          { src: 'assets/img/mh/q1-2-baimasi.jpg', cap: '材料二 洛阳白马寺' },
+          { src: 'assets/img/mh/q1-3-caisang.jpg', cap: '材料三 魏晋墓砖画《采桑图》' },
+          { src: 'assets/img/mh/q1-4-yucong.jpg', cap: '材料四 良渚玉琮' },
+          { src: 'assets/img/mh/q1-5-yong.jpg', cap: '材料五 跪射武士俑' },
+          { src: 'assets/img/mh/q1-6-xizun.jpg', cap: '材料六 春秋晚期牺尊' },
+        ],
         qs: [
           {
             type: 'open',
@@ -417,7 +426,14 @@ window.HIST_DATA['7a'].papers = [
         qs: [
           {
             type: 'open',
-            q: '（1）撰写“商代女英雄妇好”的故事，你认为下列哪两则材料的历史价值最高？请简述理由。材料一 妇好墓出土的青铜钺；材料二《玄鸟：妇好传》；材料三 殷墟出土的记载妇好征战的甲骨（残片）；材料四 纪录片《史诗女武将：妇好》。',
+            figCols: 4,
+            figs: [
+              { src: 'assets/img/mh/q2-1-yue.jpg', cap: '材料一 妇好墓出土的青铜钺' },
+              { src: 'assets/img/mh/q2-2-xuaniao.jpg', cap: '材料二 小说《玄鸟：妇好传》' },
+              { src: 'assets/img/mh/q2-3-jiagu.jpg', cap: '材料三 殷墟出土的记载妇好征战的甲骨（残片）' },
+              { src: 'assets/img/mh/q2-4-jilupian.jpg', cap: '材料四 纪录片《史诗女武将：妇好》' },
+            ],
+            q: '（1）撰写“商代女英雄妇好”的故事，你认为下列哪两则材料的历史价值最高？请简述理由。',
             ans: '材料一和材料三历史价值最高。理由：青铜钺是妇好墓出土的实物史料（一手史料），直接反映其军事权力与地位，真实可信；甲骨残片是商代当时的原始文献记录，可与青铜钺互证，直接证明妇好的军事才能与战功。材料二是文学作品，含作者艺术加工与想象；材料四是现代影视作品，属二手史料，证史力度较弱。',
             points: [
               '一实物 + 一文献（甲骨），形成“互证”是加分点',
@@ -443,7 +459,14 @@ window.HIST_DATA['7a'].papers = [
       },
       {
         title: '三、分裂与统一',
-        intro: '材料一 战国形势图｜材料二 秦朝疆域图｜材料三 西汉疆域图｜材料四 北魏迁都路线（平城→洛阳）',
+        intro: '纵览中国历史，总是呈现出从分裂走向局部统一、再汇聚成大一统的政治局面。观察下列四幅地图（材料一至材料四），回答问题。',
+        figCols: 2,
+        figs: [
+          { src: 'assets/img/mh/q3-1-zhanguo.jpg', cap: '材料一 战国形势图' },
+          { src: 'assets/img/mh/q3-2-qin.jpg', cap: '材料二 秦朝形势图' },
+          { src: 'assets/img/mh/q3-3-han.jpg', cap: '材料三 西汉形势图' },
+          { src: 'assets/img/mh/q3-4-beiwei.jpg', cap: '材料四 北朝与南朝形势图（北魏迁都洛阳）' },
+        ],
         qs: [
           {
             type: 'open',
