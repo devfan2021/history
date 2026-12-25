@@ -260,15 +260,20 @@
     var body = figsHtml(q.figs, q.figCols);
 
     if (q.type === 'mcq') {
-      body += '<div class="opts">' + q.opts.map(function (o, i) {
+      var hasFig = !!(q.optFigs && q.optFigs.length);
+      body += '<div class="opts' + (hasFig ? ' fig-opts' : '') + '">' + q.opts.map(function (o, i) {
         var st = '';
         if (done) {
           if (i === q.a) st = 'right';
           else if (i === r.pick) st = 'wrong';
           else st = 'muted';
         }
-        return '<button class="opt" data-state="' + st + '" data-act="opt" data-qid="' + qid + '" data-i="' + i + '"' +
-          (done ? ' disabled' : '') + '><span class="k">' + 'ABCD'[i] + '</span><span>' + esc(o) + '</span></button>';
+        return '<button class="opt' + (hasFig && q.optFigs[i] ? ' opt-fig' : '') + '" data-state="' + st +
+          '" data-act="opt" data-qid="' + qid + '" data-i="' + i + '"' + (done ? ' disabled' : '') + '>' +
+          '<span class="k">' + 'ABCD'[i] + '</span>' +
+          (hasFig && q.optFigs[i] ? '<img src="' + esc(q.optFigs[i]) + '" alt="选项' + 'ABCD'[i] + '" loading="lazy">' : '') +
+          (o ? '<span class="ot">' + esc(o) + '</span>' : '') +
+          '</button>';
       }).join('') + '</div>';
       if (done) body += answerBox('解析', esc(q.ex || ''), null);
     }
@@ -349,10 +354,10 @@
       '<div class="ans-main">' + main + '</div>' + (extra || '') + '</div>';
   }
 
-  /* 材料图片组：figs=[{src, cap, wide?}]，cols 为列数（移动端自动变 2 列） */
+  /* 材料图片组：figs=[{src, cap, wide?}]，cols 为列数（移动端自动变 2 列；单图默认 1 列） */
   function figsHtml(figs, cols) {
     if (!figs || !figs.length) return '';
-    var c = cols || 3;
+    var c = cols || (figs.length === 1 ? 1 : 3);
     return '<div class="figs cols-' + c + '" style="--cols:' + c + '">' + figs.map(function (f) {
       return '<figure class="fig' + (f.wide ? ' wide' : '') + '">' +
         '<img src="' + esc(f.src) + '" alt="' + esc(f.cap || '') + '" loading="lazy" data-act="zoom" data-cap="' + esc(f.cap || '') + '">' +
@@ -617,8 +622,8 @@
     }
     if (act === 'tab') {
       var tb = t.getAttribute('data-tab');
-      if (tb === state.tab && tb !== 'papers') return;
-      if (tb !== 'papers') state.paperId = null;
+      if (tb === state.tab && !state.paperId) return;
+      state.paperId = null;      // 切到“真题闯关”或点“返回试卷列表”都回到列表
       state.tab = tb;
       render();
       return;

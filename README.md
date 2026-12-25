@@ -58,18 +58,19 @@ resources/            本地教辅 PDF（不入库，见 .gitignore）
 
 | 题型 | 字段 |
 | --- | --- |
-| `mcq` 单选 | `{type, q, opts[], a:索引, ex}` |
+| `mcq` 单选 | `{type, q, opts[], a:索引, ex, optFigs?[]}`；`optFigs` 与 `opts` 等长，给选项配图（如方位示意图、史料书影） |
 | `judge` 判断 | `{type, q, items:[{s, a:true/false, ex}]}` |
 | `order` 时序 | `{type, q, items:[{k:'A', label}], a:['B','D',...], ex}` |
 | `open` 材料简答 | `{type, q, ans, points[], ex?, score}` |
 
-图片字段（组级 `g.figs` 或题级 `q.figs` 均可，`figCols` 控制列数，默认 3）：
+图片字段（组级 `g.figs` 或题级 `q.figs` 均可，`figCols` 控制列数，默认 3；只放 1 张图时自动单列）：
 
 ```js
-figs: [{ src:'assets/img/mh/q1-1-hezun.jpg', cap:'材料一 何尊', wide:false }]
+figs: [{ src:'assets/img/mh/q1-1-hezun.jpg', cap:'材料一 何尊', wide:false }],
+optFigs: ['assets/img/ly/q5-a.jpg', 'assets/img/ly/q5-b.jpg']   // mcq 的图片选项
 ```
 
-`src` 为相对站点根目录的路径（当前有图的是闵行卷 `assets/img/mh/`，从原卷 PDF 提取）。图片点击可放大查看。
+`src` 为相对站点根目录的路径，目前 6 套卷均已配图，存放于 `assets/img/{pd,ly,hn,mh,js,mock}/`（均从对应原卷 PDF 提取压缩）。材料图点击可放大查看。
 
 新增题型：在 `assets/app.js` 的 `qCard()` 加一个分支即可，其余部分（进度、自评、重做）自动生效。
 

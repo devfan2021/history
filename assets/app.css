@@ -217,6 +217,16 @@ a { color: var(--jade); text-decoration: none; }
 .opt[data-state="muted"] { opacity: .6; }
 .opt:disabled { cursor: default; }
 
+/* 图片选项（如辽阳卷三国方位图、惠南卷史料选择题） */
+.opts.fig-opts { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+.opt.opt-fig {
+  flex-direction: column; align-items: center; text-align: center; gap: 6px;
+  padding: 22px 8px 10px; position: relative;
+}
+.opt.opt-fig .k { position: absolute; left: 8px; top: 8px; }
+.opt.opt-fig img { max-width: 100%; max-height: 104px; height: auto; border-radius: 6px; display: block; }
+.opt.opt-fig .ot { font-size: 12.5px; color: var(--ink-2); line-height: 1.45; }
+
 .judge-item {
   border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin-top: 8px; background: #fdfaf2;
 }
@@ -262,6 +272,8 @@ a { color: var(--jade); text-decoration: none; }
 }
 .figs.cols-2 .fig img { max-height: 250px; }
 .figs.cols-2 .fig { padding: 10px 10px 8px; }
+.figs.cols-1 .fig img { max-height: 300px; }
+.figs.cols-1 .fig { padding: 12px 12px 10px; }
 .fig figcaption { font-size: 12px; color: var(--ink-2); font-family: var(--serif); line-height: 1.4; }
 .fig.wide { grid-column: span 2; }
 
@@ -410,6 +422,10 @@ table.tb tr:nth-child(even) td { background: #fffdf7; }
   .paper-item { flex-direction: column; gap: 10px; }
   .paper-open { width: 100%; text-align: center; }
   .figs { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px; }
+  .figs.cols-1 { grid-template-columns: 1fr !important; }
   .fig img { max-height: 132px; }
   .figs.cols-2 .fig img { max-height: 168px; }
+  .figs.cols-1 .fig img { max-height: 220px; }
+  .opts.fig-opts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .opt.opt-fig img { max-height: 84px; }
 }
