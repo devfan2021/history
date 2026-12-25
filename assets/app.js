@@ -402,6 +402,7 @@
 
     var q = pool[d.idx[d.i]];
     var sel = d.picked;
+    var answered = sel !== undefined && sel !== null;
     var letters = ['A', 'B', 'C', 'D'];
     box.innerHTML = '<div class="card pad">' +
       '<div class="drill-top">' +
@@ -413,20 +414,21 @@
       '<div class="badge">' + esc(q.tag || '') + '</div>' +
       '<div class="opts">' + q.opts.map(function (o, i) {
         var st = '';
-        if (sel !== undefined && sel !== null) {
+        if (answered) {
           if (i === q.a) st = 'right';
           else if (i === sel) st = 'wrong';
           else st = 'muted';
         }
         return '<button class="opt" data-state="' + st + '" data-act="drill-opt" data-i="' + i + '"' +
-          (sel !== undefined && sel !== null ? ' disabled' : '') + '><span class="k">' + letters[i] + '</span><span>' + esc(o) + '</span></button>';
+          (answered ? ' disabled' : '') + '><span class="k">' + letters[i] + '</span><span>' + esc(o) + '</span></button>';
       }).join('') + '</div>' +
-      (sel !== undefined && sel !== null ? '<div class="ans-box"><div class="ans-h">解析</div><div class="ans-main">' + esc(q.ex) + '</div></div>' : '') +
-      (sel !== undefined && sel !== null ? '<div class="q-actions"><button class="btn primary" data-act="drill-next">下一题 →</button></div>' : '') +
+      (answered ? '<div class="ans-box"><div class="ans-h">' + (d.timeout ? '时间到 · 正确答案与解析' : '解析') + '</div><div class="ans-main">' + esc(q.ex) + '</div></div>' : '') +
+      (answered ? '<div class="q-actions"><button class="btn primary" data-act="drill-next">下一题 →</button></div>' : '') +
       '</div>';
   }
 
   function drillStart() {
+    stopClock();
     var pool = D().drill || [];
     var idx = pool.map(function (_, i) { return i; });
     for (var i = idx.length - 1; i > 0; i--) {
@@ -434,34 +436,43 @@
       var t = idx[i]; idx[i] = idx[j]; idx[j] = t;
     }
     idx = idx.slice(0, Math.min(10, idx.length));
-    state.drill = { idx: idx, i: 0, score: 0, correct: 0, wrong: [], left: 20, picked: null, timer: null };
+    state.drill = { idx: idx, i: 0, score: 0, correct: 0, wrong: [], left: 20, picked: null, timeout: false, deadline: 0, timer: null };
     render();
     startClock();
   }
+  /* 以截止时间戳计算剩余秒数：不受 setInterval 漂移与后台标签页降频影响 */
   function startClock() {
     var d = state.drill;
+    if (!d) return;
     stopClock();
     d.left = 20;
+    d.deadline = Date.now() + 20 * 1000;
     d.timer = setInterval(function () {
-      if (!state.drill) return;
-      d.left -= 0.2;
+      if (state.drill !== d) { stopClock(); return; }
+      d.left = Math.max((d.deadline - Date.now()) / 1000, 0);
       var c = document.getElementById('drill-clock');
       if (c) {
-        c.textContent = Math.ceil(Math.max(d.left, 0)) + 's';
-        if (d.left <= 5) c.classList.add('warn');
+        c.textContent = Math.ceil(d.left) + 's';
+        c.classList.toggle('warn', d.left <= 5);
       }
       if (d.left <= 0) { stopClock(); drillAnswer(-1); }
-    }, 200);
+    }, 100);
   }
-  function stopClock() { if (state.drill && state.drill.timer) { clearInterval(state.drill.timer); state.drill.timer = null; } }
+  function stopClock() {
+    var d = state.drill;
+    if (d && d.timer) { clearInterval(d.timer); d.timer = null; }
+  }
   function stopDrill() { stopClock(); state.drill = null; }
 
   function drillAnswer(i) {
     var d = state.drill;
     if (!d || d.picked !== null) return;
+    stopClock();                       // 作答后立刻停表，避免读解析时仍在倒计时
+    d.left = i === -1 ? 0 : Math.max((d.deadline - Date.now()) / 1000, 0);
     var pool = D().drill || [];
     var q = pool[d.idx[d.i]];
     d.picked = i;
+    d.timeout = i === -1;
     if (i === q.a) { d.score += 10; d.correct += 1; }
     else d.wrong.push(d.idx[d.i]);
     drillPaint();
@@ -469,7 +480,8 @@
   function drillNext() {
     var d = state.drill;
     if (!d) return;
-    d.i += 1; d.picked = null;
+    stopClock();
+    d.i += 1; d.picked = null; d.timeout = false;
     drillPaint();
     if (d.i < d.idx.length) startClock();
   }
@@ -592,7 +604,7 @@
       var v = t.getAttribute('data-vol');
       var meta = volMeta(v);
       if (meta.status !== 'ready') { toast(meta.name + ' 内容待补充，先专注当前这一册'); return; }
-      state.vol = v; state.paperId = null; state.query = ''; state.drill = null;
+      state.vol = v; state.paperId = null; state.query = ''; stopDrill();
       render();
       return;
     }
