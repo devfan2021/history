@@ -95,6 +95,7 @@
     var html = '';
     switch (state.tab) {
       case 'papers': html = state.paperId ? viewPaper(state.paperId) : viewPaperList(); break;
+      case 'special': html = viewSpecial(); break;
       case 'drill': html = viewDrill(); break;
       case 'search': html = viewSearch(); break;
       case 'skills': html = viewSkills(); break;
@@ -108,7 +109,7 @@
 
   function renderChrome() {
     var tabs = [
-      ['home', '首页'], ['papers', '真题闯关'], ['drill', '闪电闯关'],
+      ['home', '首页'], ['papers', '真题闯关'], ['special', '材料专项'], ['drill', '闪电闯关'],
       ['search', '课本速查'], ['skills', '答题模板'], ['timeline', '大事年表'],
     ];
     tabsBox.innerHTML = tabs.map(function (t) {
@@ -148,9 +149,11 @@
 
       '<div class="grid g2 mt14">' +
       entryCard('真题闯关', '从期末真题切入：单选·判断·排序·材料题，答案与解析一键对照。', '01', 'papers', pn + ' 套试卷 · 已答 ' + st.done + '/' + st.total) +
-      entryCard('闪电闯关', '随机抽 10 题，20 秒/题。练“看一眼就知道翻哪一课”。', '02', 'drill', dn + ' 道题 · 最高 ' + best + ' 分') +
-      entryCard('课本速查', '4 单元 20 课，核心结论分点列出，支持关键词搜索。', '03', 'search', ln + ' 课 · 搜索即定位') +
-      entryCard('答题模板', '史料类型、主客观、时序、观点论述分层赋分，全部套路化。', '04', 'skills', (window.HIST_SKILLS || []).length + ' 个题型模块') +
+      entryCard('材料专项', '18 道材料题专项训练，按单元排序，含材料、设问与参考答案。', '02', 'special', ((D().special || {}).items || []).length + ' 题 · 逐问看答案') +
+      entryCard('闪电闯关', '随机抽 10 题，20 秒/题。练“看一眼就知道翻哪一课”。', '03', 'drill', dn + ' 道题 · 最高 ' + best + ' 分') +
+      entryCard('课本速查', '4 单元 20 课，核心结论分点列出，支持关键词搜索。', '04', 'search', ln + ' 课 · 搜索即定位') +
+      entryCard('答题模板', '史料类型、主客观、时序、观点论述分层赋分，全部套路化。', '05', 'skills', (window.HIST_SKILLS || []).length + ' 个题型模块') +
+      entryCard('大事年表', '时间轴＋“第一 / 之最”速记＋时代特征速配，排序题与时代题必备。', '06', 'timeline', ((D().timeline || []).length) + ' 个节点 · ' + ((D().fastFacts || []).length) + ' 条速记') +
       '</div>' +
 
       '<div class="card pad mt20">' +
@@ -367,6 +370,33 @@
   }
 
   function emptyBox(t) { return '<div class="card"><div class="empty">' + t + '</div></div>'; }
+
+  /* ================= 材料题专项 ================= */
+  function viewSpecial() {
+    var sp = D().special;
+    if (!sp || !sp.items || !sp.items.length) return emptyBox('本册的专项训练还在整理中。');
+    var html = '<div class="section-head"><h2>' + esc(sp.title || '专项训练') + '</h2>' +
+      '<span class="sub">' + sp.items.length + ' 题 · ' + esc(sp.source || '') + '</span></div>' +
+      '<p class="lead">' + esc(sp.note || '') + '</p>';
+    sp.items.forEach(function (it, idx) {
+      html += '<div class="card sp-card" id="sp-' + esc(it.id) + '">' +
+        '<div class="sp-head"><span class="sp-no">' + (idx + 1) + '</span>' +
+        '<h3>' + esc(it.title) + '</h3>' +
+        '<span class="badge gold">' + esc(it.theme || '') + '</span></div>' +
+        (it.materials || []).map(function (m) {
+          return '<div class="sp-mat"><b>' + esc(m.h) + '</b>' + esc(m.t).replace(/\n/g, '<br>') + '</div>';
+        }).join('') +
+        (it.qs || []).map(function (q, qi) {
+          return '<div class="sp-q"><div class="sp-qt">' + esc(q.q) + '</div>' +
+            '<div class="q-actions"><button class="btn sm ghost" data-act="sp-toggle" data-id="' + esc(it.id) +
+            '" data-i="' + qi + '">看参考答案</button></div>' +
+            '<div class="ans-box" hidden><div class="ans-h">参考答案</div><div class="ans-main">' +
+            esc(q.a).replace(/\n/g, '<br>') + '</div></div></div>';
+        }).join('') +
+        '</div>';
+    });
+    return html;
+  }
 
   /* ================= 闪电闯关 ================= */
   function viewDrill() {
@@ -706,6 +736,17 @@
         if (k.indexOf(pid + '.') === 0) { delete volDb(state.vol).ans[k]; delete state.orderWork[k]; }
       });
       save(); render(); toast('本卷作答记录已清空'); return;
+    }
+
+    /* ---- 材料专项 ---- */
+    if (act === 'sp-toggle') {
+      var btn = t;
+      var ans = btn.parentNode.nextElementSibling;
+      if (!ans) return;
+      var show = ans.hasAttribute('hidden');
+      if (show) ans.removeAttribute('hidden'); else ans.setAttribute('hidden', '');
+      btn.textContent = show ? '收起答案' : '看参考答案';
+      return;
     }
 
     /* ---- 闯关 ---- */

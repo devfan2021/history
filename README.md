@@ -19,6 +19,7 @@ data/skills.js        通用答题方法（全年级共用）
 data/7a.js            七上：单元轴、20 课知识卡、考试信息、大事年表、第一/之最
 data/7a-papers.js     七上：6 套上海各区期末真题
 data/7a-drill.js      七上：闪电闯关题库
+data/7a-special.js    七上：材料题专项训练（18 题，含材料与参考答案）
 resources/            本地教辅 PDF（不入库，见 .gitignore）
 ```
 
@@ -44,6 +45,22 @@ resources/            本地教辅 PDF（不入库，见 .gitignore）
 | `fastFacts[]` | `{k, v}` “第一 / 之最”速记 |
 | `papers[]` | 见下 |
 | `drill[]` | `{q, opts[], a, ex, tag}` 单选闯关题 |
+| `special` | 材料题专项训练（见下） |
+
+材料题专项训练（`data/7a-special.js`）：
+
+```js
+special = {
+  title: '材料题专项训练', source: '《上海七年级上册历史材料题专题》18 题', note: '页面导语',
+  items: [{
+    id: 'sp01', theme: '史前 · 文明起源', title: '新石器时代——中华文明的奠基',
+    materials: [{ h: '材料一', t: '正文，\\n 换行' }],
+    qs: [{ q: '（1）设问', a: '参考答案，\\n 换行' }],
+  }],
+}
+```
+
+页面按 `items` 顺序渲染题卡，每个设问自带「看参考答案」开关（不依赖 localStorage，纯对照自评）。
 
 试卷与题目：
 

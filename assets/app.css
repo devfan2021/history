@@ -392,6 +392,24 @@ table.tb tr:nth-child(even) td { background: #fffdf7; }
 .wrong-item .wa { font-size: 13px; color: var(--jade); margin-top: 4px; }
 .wrong-item .we { font-size: 13px; color: var(--muted); }
 
+/* ===================== 材料题专项 ===================== */
+.sp-card { padding: 18px 22px; margin-top: 14px; }
+.sp-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 4px; }
+.sp-no {
+  flex: none; width: 26px; height: 26px; border-radius: 8px; background: var(--ink); color: #faf3e6;
+  font-family: var(--mono); font-size: 12.5px; display: grid; place-items: center;
+}
+.sp-head h3 { font-size: 16.5px; flex: 1 1 62%; }
+.sp-mat {
+  background: #fbf6ea; border-left: 3px solid var(--gold); border-radius: 0 10px 10px 0;
+  padding: 10px 14px; font-size: 13.8px; color: var(--ink-2); margin-top: 8px; line-height: 1.75;
+}
+.sp-mat b { font-family: var(--serif); color: var(--gold); margin-right: 6px; }
+.sp-q { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--line); }
+.sp-qt { font-size: 14.6px; color: var(--ink); }
+.sp-q .q-actions { margin-top: 8px; }
+.sp-q .ans-box { margin-top: 8px; }
+
 /* ===================== 提示条 ===================== */
 .toast {
   position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 20px);
