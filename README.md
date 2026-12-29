@@ -46,6 +46,7 @@ resources/            本地教辅 PDF（不入库，见 .gitignore）
 | `papers[]` | 见下 |
 | `drill[]` | `{q, opts[], a, ex, tag}` 单选闯关题 |
 | `special` | 材料题专项训练（见下） |
+| `review` | 复习资料/速查图册：`{ title, source, note, groups:[{ title, sub, items:[{ id, short, src, cap, desc }] }] }`，图片放 `assets/img/review/`，点击可放大 |
 
 材料题专项训练（`data/7a-special.js`）：
 

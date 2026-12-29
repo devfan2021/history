@@ -410,6 +410,27 @@ table.tb tr:nth-child(even) td { background: #fffdf7; }
 .sp-q .q-actions { margin-top: 8px; }
 .sp-q .ans-box { margin-top: 8px; }
 
+/* ===================== 复习资料（速查图册） ===================== */
+.rv-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.rv-group { margin-top: 22px; }
+.rv-fig {
+  margin: 14px 0 0; padding: 12px; background: #fffdf7;
+  border: 1px solid var(--line); border-radius: 14px;
+}
+.rv-fig img {
+  display: block; width: 100%; height: auto; background: #fff;
+  border: 1px solid var(--line); border-radius: 9px; cursor: zoom-in;
+}
+.rv-fig figcaption { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; margin-top: 10px; font-size: 13.2px; color: var(--ink-2); line-height: 1.65; }
+.rv-fig figcaption b { font-family: var(--serif); color: var(--ink); font-size: 14.6px; }
+/* 首页入口为奇数张时，最后一张占满整行 */
+.grid.g2 > .entry:last-child:nth-child(odd) { grid-column: span 2; }
+
+@media (max-width: 860px) {
+  .rv-fig { padding: 8px; }
+  .grid.g2 > .entry:last-child:nth-child(odd) { grid-column: auto; }
+}
+
 /* ===================== 提示条 ===================== */
 .toast {
   position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 20px);

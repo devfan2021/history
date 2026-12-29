@@ -96,6 +96,7 @@
     switch (state.tab) {
       case 'papers': html = state.paperId ? viewPaper(state.paperId) : viewPaperList(); break;
       case 'special': html = viewSpecial(); break;
+      case 'review': html = viewReview(); break;
       case 'drill': html = viewDrill(); break;
       case 'search': html = viewSearch(); break;
       case 'skills': html = viewSkills(); break;
@@ -109,8 +110,8 @@
 
   function renderChrome() {
     var tabs = [
-      ['home', '首页'], ['papers', '真题闯关'], ['special', '材料专项'], ['drill', '闪电闯关'],
-      ['search', '课本速查'], ['skills', '答题模板'], ['timeline', '大事年表'],
+      ['home', '首页'], ['papers', '真题闯关'], ['special', '材料专项'], ['review', '复习资料'],
+      ['drill', '闪电闯关'], ['search', '课本速查'], ['skills', '答题模板'], ['timeline', '大事年表'],
     ];
     tabsBox.innerHTML = tabs.map(function (t) {
       return '<button class="tab" data-act="tab" data-tab="' + t[0] + '" aria-current="' +
@@ -130,6 +131,7 @@
     var st = volStat();
     var ex = D().examInfo || {};
     var pn = papers().length, ln = lessons().length, dn = (D().drill || []).length;
+    var rv = D().review || {}, rvn = (rv.groups || []).reduce(function (n, g) { return n + (g.items || []).length; }, 0);
     var best = volDb(state.vol).drillBest || 0;
     var acc = st.mcdone ? Math.round(st.right / st.mcdone * 100) : 0;
 
@@ -153,7 +155,8 @@
       entryCard('闪电闯关', '随机抽 10 题，20 秒/题。练“看一眼就知道翻哪一课”。', '03', 'drill', dn + ' 道题 · 最高 ' + best + ' 分') +
       entryCard('课本速查', '4 单元 20 课，核心结论分点列出，支持关键词搜索。', '04', 'search', ln + ' 课 · 搜索即定位') +
       entryCard('答题模板', '史料类型、主客观、时序、观点论述分层赋分，全部套路化。', '05', 'skills', (window.HIST_SKILLS || []).length + ' 个题型模块') +
-      entryCard('大事年表', '时间轴＋“第一 / 之最”速记＋时代特征速配，排序题与时代题必备。', '06', 'timeline', ((D().timeline || []).length) + ' 个节点 · ' + ((D().fastFacts || []).length) + ' 条速记') +
+      entryCard('复习资料', '朝代速查表（夏商周/秦汉/三国两晋南北朝）＋小论文范式、例题、范文，图片可放大。', '06', 'review', rvn + ' 张速查图 · 点击放大') +
+      entryCard('大事年表', '时间轴＋“第一 / 之最”速记＋时代特征速配，排序题与时代题必备。', '07', 'timeline', ((D().timeline || []).length) + ' 个节点 · ' + ((D().fastFacts || []).length) + ' 条速记') +
       '</div>' +
 
       '<div class="card pad mt20">' +
@@ -394,6 +397,32 @@
             esc(q.a).replace(/\n/g, '<br>') + '</div></div></div>';
         }).join('') +
         '</div>';
+    });
+    return html;
+  }
+
+  /* ================= 复习资料（速查图册） ================= */
+  function viewReview() {
+    var rv = D().review;
+    if (!rv || !rv.groups || !rv.groups.length) return emptyBox('本册的复习资料还在整理中。');
+    var all = [];
+    rv.groups.forEach(function (g) { (g.items || []).forEach(function (it) { all.push(it); }); });
+    var html = '<div class="section-head"><h2>' + esc(rv.title || '复习资料') + '</h2>' +
+      '<span class="sub">' + all.length + ' 张图 · ' + esc(rv.source || '') + '</span></div>' +
+      '<p class="lead">' + esc(rv.note || '') + '</p>' +
+      '<div class="rv-nav">' + all.map(function (it, i) {
+        return '<button class="chip" data-act="jump" data-id="' + esc(it.id) + '">' + (i + 1) + '. ' + esc(it.short || it.cap) + '</button>';
+      }).join('') + '</div>';
+    rv.groups.forEach(function (g) {
+      html += '<div class="group rv-group"><div class="group-head"><h3>' + esc(g.title) + '</h3></div>';
+      if (g.sub) html += '<div class="group-intro">' + esc(g.sub) + '</div>';
+      html += (g.items || []).map(function (it) {
+        return '<figure class="rv-fig" id="rv-' + esc(it.id) + '">' +
+          '<img src="' + esc(it.src) + '" alt="' + esc(it.cap) + '" loading="lazy" data-act="zoom" data-cap="' + esc(it.cap) + '">' +
+          '<figcaption><b>' + esc(it.cap) + '</b><span>' + esc(it.desc || '') + '</span></figcaption>' +
+          '</figure>';
+      }).join('');
+      html += '</div>';
     });
     return html;
   }
@@ -736,6 +765,15 @@
         if (k.indexOf(pid + '.') === 0) { delete volDb(state.vol).ans[k]; delete state.orderWork[k]; }
       });
       save(); render(); toast('本卷作答记录已清空'); return;
+    }
+
+    if (act === 'jump') {
+      var jt = document.getElementById('rv-' + t.getAttribute('data-id'));
+      if (jt) {
+        var y = jt.getBoundingClientRect().top + window.pageYOffset - 76;
+        window.scrollTo({ top: Math.max(y, 0), behavior: 'smooth' });
+      }
+      return;
     }
 
     /* ---- 材料专项 ---- */
