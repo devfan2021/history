@@ -6,7 +6,7 @@
 window.HIST_DATA = window.HIST_DATA || {};
 window.HIST_DATA['7a'] = window.HIST_DATA['7a'] || {};
 window.HIST_DATA['7a'].review = {
-  title: '复习资料 · 速查图册',
+  title: '速查图册',
   source: '七上历史复习资料 6 张',
   note: '三张朝代速查表按「朝代 · 统治者 · 都城 · 重点 · 人 · 物」六栏整理，红字是课本页码，开卷时可照着页码直接翻；三张小论文资料把 6—7 分题的“总—分—总”写法讲透。点击图片可全屏放大。',
   groups: [

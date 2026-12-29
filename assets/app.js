@@ -110,7 +110,7 @@
 
   function renderChrome() {
     var tabs = [
-      ['home', '首页'], ['papers', '真题闯关'], ['special', '材料专项'], ['review', '复习资料'],
+      ['home', '首页'], ['review', '速查图册'], ['papers', '真题闯关'], ['special', '材料专项'],
       ['drill', '闪电闯关'], ['search', '课本速查'], ['skills', '答题模板'], ['timeline', '大事年表'],
     ];
     tabsBox.innerHTML = tabs.map(function (t) {
@@ -150,12 +150,12 @@
       '</div>' +
 
       '<div class="grid g2 mt14">' +
-      entryCard('真题闯关', '从期末真题切入：单选·判断·排序·材料题，答案与解析一键对照。', '01', 'papers', pn + ' 套试卷 · 已答 ' + st.done + '/' + st.total) +
-      entryCard('材料专项', '18 道材料题专项训练，按单元排序，含材料、设问与参考答案。', '02', 'special', ((D().special || {}).items || []).length + ' 题 · 逐问看答案') +
-      entryCard('闪电闯关', '随机抽 10 题，20 秒/题。练“看一眼就知道翻哪一课”。', '03', 'drill', dn + ' 道题 · 最高 ' + best + ' 分') +
-      entryCard('课本速查', '4 单元 20 课，核心结论分点列出，支持关键词搜索。', '04', 'search', ln + ' 课 · 搜索即定位') +
-      entryCard('答题模板', '史料类型、主客观、时序、观点论述分层赋分，全部套路化。', '05', 'skills', (window.HIST_SKILLS || []).length + ' 个题型模块') +
-      entryCard('复习资料', '朝代速查表（夏商周/秦汉/三国两晋南北朝）＋小论文范式、例题、范文，图片可放大。', '06', 'review', rvn + ' 张速查图 · 点击放大') +
+      entryCard('速查图册', '朝代速查表（夏商周/秦汉/三国两晋南北朝）＋小论文范式、例题、范文，图片可放大。', '01', 'review', rvn + ' 张速查图 · 点击放大') +
+      entryCard('真题闯关', '从期末真题切入：单选·判断·排序·材料题，答案与解析一键对照。', '02', 'papers', pn + ' 套试卷 · 已答 ' + st.done + '/' + st.total) +
+      entryCard('材料专项', '18 道材料题专项训练，按单元排序，含材料、设问与参考答案。', '03', 'special', ((D().special || {}).items || []).length + ' 题 · 逐问看答案') +
+      entryCard('闪电闯关', '随机抽 10 题，20 秒/题。练“看一眼就知道翻哪一课”。', '04', 'drill', dn + ' 道题 · 最高 ' + best + ' 分') +
+      entryCard('课本速查', '4 单元 20 课，核心结论分点列出，支持关键词搜索。', '05', 'search', ln + ' 课 · 搜索即定位') +
+      entryCard('答题模板', '史料类型、主客观、时序、观点论述分层赋分，全部套路化。', '06', 'skills', (window.HIST_SKILLS || []).length + ' 个题型模块') +
       entryCard('大事年表', '时间轴＋“第一 / 之最”速记＋时代特征速配，排序题与时代题必备。', '07', 'timeline', ((D().timeline || []).length) + ' 个节点 · ' + ((D().fastFacts || []).length) + ' 条速记') +
       '</div>' +
 
@@ -404,10 +404,10 @@
   /* ================= 复习资料（速查图册） ================= */
   function viewReview() {
     var rv = D().review;
-    if (!rv || !rv.groups || !rv.groups.length) return emptyBox('本册的复习资料还在整理中。');
+    if (!rv || !rv.groups || !rv.groups.length) return emptyBox('本册的速查图册还在整理中。');
     var all = [];
     rv.groups.forEach(function (g) { (g.items || []).forEach(function (it) { all.push(it); }); });
-    var html = '<div class="section-head"><h2>' + esc(rv.title || '复习资料') + '</h2>' +
+    var html = '<div class="section-head"><h2>' + esc(rv.title || '速查图册') + '</h2>' +
       '<span class="sub">' + all.length + ' 张图 · ' + esc(rv.source || '') + '</span></div>' +
       '<p class="lead">' + esc(rv.note || '') + '</p>' +
       '<div class="rv-nav">' + all.map(function (it, i) {
